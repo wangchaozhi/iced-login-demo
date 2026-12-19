@@ -1,34 +1,51 @@
-# Iced App
+<div align="center">
 
-基于 [Iced](https://github.com/iced-rs/iced) 框架的跨平台 Rust GUI 桌面应用。
+<img src="docs/logo.svg" width="96" height="96" alt="iced-login-demo Logo" />
 
-## 功能特性
+# iced-login-demo
 
-- 🎨 深色/浅色主题切换 (TokyoNight / Light)
-- 👁 密码显示/隐藏切换
-- 🌐 中文字体支持（思源黑体 Noto Sans SC）
-- 😀 表情符号支持（Noto Color Emoji）
-- ⏳ 异步登录模拟（Tokio 运行时）
-- 📦 字体嵌入二进制，开箱即用
-- 🪟 发布模式隐藏控制台窗口
-- 🖥️ 跨平台（Windows / macOS / Linux）按平台选择 wgpu 后端与窗口策略
+**A cross-platform Rust desktop GUI login demo built with Iced — featuring theme switching, embedded CJK fonts, and async authentication.**
 
-## 技术栈
+[![Release](https://img.shields.io/github/v/release/wangchaozhi/iced-login-demo?color=007aff&label=Release)](https://github.com/wangchaozhi/iced-login-demo/releases)
+[![Stars](https://img.shields.io/github/stars/wangchaozhi/iced-login-demo?style=flat&color=f59e0b)](https://github.com/wangchaozhi/iced-login-demo/stargazers)
 
-| 组件 | 版本 |
-|------|------|
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
+[Download Latest](https://github.com/wangchaozhi/iced-login-demo/releases/latest)
+
+</div>
+
+---
+
+A cross-platform Rust desktop GUI application built with the [Iced](https://github.com/iced-rs/iced) framework.
+
+## Features
+
+- 🎨 Dark / Light theme switching (`TokyoNight` / `Light`)
+- 👁 Password visibility toggle
+- 🌐 Chinese font support (`Noto Sans SC`)
+- 😀 Emoji support (`Noto Color Emoji`)
+- ⏳ Asynchronous login simulation powered by the Tokio runtime
+- 📦 Fonts embedded directly in the binary — works out of the box
+- 🪟 Hides the console window in release builds
+- 🖥️ Cross-platform (Windows / macOS / Linux) with OS-specific wgpu backend and window strategies
+
+## Tech Stack
+
+| Component | Version |
+|-----------|---------|
 | Rust | 1.91.0 |
 | Iced | 0.14 |
 | Tokio | 1.x |
 
-## 运行项目
+## Running the Project
 
-### 前置条件
+### Prerequisites
 
-- [Rust](https://rustup.rs/) (建议使用 `rustup` 安装)
-- **Windows**：无额外依赖（需要 GPU 驱动支持 Vulkan 或 OpenGL，缺失时自动回退到 DX12）。
-- **macOS**：无额外依赖，使用系统 Metal 后端。
-- **Linux**：需安装图形与输入相关开发包，例如 Ubuntu/Debian：
+- [Rust](https://rustup.rs/) (recommended via `rustup`)
+- **Windows**: No extra dependencies (requires GPU drivers supporting Vulkan or OpenGL; automatically falls back to DX12 if unavailable).
+- **macOS**: No extra dependencies; uses the native Metal backend.
+- **Linux**: Install graphics and input development libraries, e.g. on Ubuntu/Debian:
 
   ```bash
   sudo apt-get install -y \
@@ -36,101 +53,101 @@
     libx11-dev libxcursor-dev libxrandr-dev libxi-dev libfontconfig1-dev
   ```
 
-### 跨平台行为说明
+### Cross-Platform Behavior
 
-| 平台 | wgpu 后端 | 窗口装饰 | 透明窗口 | 拖动方式 |
-|------|-----------|----------|----------|----------|
-| Windows | Vulkan → GL → DX12 | 无边框（自绘） | 开启 | 自绘（全页拖动） |
-| macOS | Metal | 原生（红绿灯） | 关闭 | 系统标题栏 |
-| Linux X11 | Vulkan → GL | 无边框（自绘） | 开启 | 自绘（全页拖动） |
-| Linux Wayland | Vulkan → GL | 无边框（自绘） | 关闭（合成器兼容性） | 自绘（需 compositor 支持） |
+| Platform | wgpu Backend | Window Decorations | Transparent Window | Window Dragging |
+|----------|--------------|--------------------|--------------------|-----------------|
+| Windows | Vulkan → GL → DX12 | Borderless (custom) | Enabled | Custom (drag anywhere) |
+| macOS | Metal | Native (traffic lights) | Disabled | System title bar |
+| Linux X11 | Vulkan → GL | Borderless (custom) | Enabled | Custom (drag anywhere) |
+| Linux Wayland | Vulkan → GL | Borderless (custom) | Disabled (compositor compatibility) | Custom (requires compositor support) |
 
-如需手动覆盖 wgpu 后端，可通过环境变量：
+To override the wgpu backend manually, use an environment variable:
 
 ```bash
 WGPU_BACKEND=vulkan cargo run
 ```
 
-### 开发模式
+### Development Mode
 
 ```bash
 cargo run
 ```
 
-### 发布构建
+### Release Build
 
 ```bash
 cargo build --release
 ```
 
-发布构建启用了 LTO、最高优化级别和符号剥离，生成的二进制体积更小、性能更好。
+Release builds enable LTO, maximum optimization, and symbol stripping for a smaller binary size and better performance.
 
-## 项目结构
+## Project Structure
 
-项目采用模块化组织，职责清晰分层：
+The project is organized into clean, modular layers:
 
-```
+```text
 ├── assets/
-│   ├── NotoColorEmoji-Regular.ttf   # Emoji 字体
-│   └── NotoSansSC-Regular.otf       # 思源黑体
+│   ├── NotoColorEmoji-Regular.ttf   # Emoji font
+│   └── NotoSansSC-Regular.otf       # Noto Sans SC (Chinese font)
 ├── src/
-│   ├── main.rs                      # 入口：iced 应用初始化、字体装配
-│   ├── app.rs                       # LoginApp：状态、update 逻辑、view 聚合
-│   ├── message.rs                   # Message / Status 类型定义
-│   ├── services.rs                  # 异步业务层（模拟登录等）
-│   ├── platform.rs                  # 跨平台适配：wgpu 后端/窗口装饰/透明策略
-│   ├── fonts.rs                     # 嵌入字体常量与默认字体名
+│   ├── main.rs                      # Entry point: Iced app initialization & font loading
+│   ├── app.rs                       # LoginApp: state, update logic, view composition
+│   ├── message.rs                   # Message / Status type definitions
+│   ├── services.rs                  # Async business layer (simulated login, etc.)
+│   ├── platform.rs                  # Cross-platform adapter: wgpu backend / decorations / transparency
+│   ├── fonts.rs                     # Embedded font constants & default font family name
 │   └── views/
-│       ├── mod.rs                   # 视图模块入口
-│       └── login.rs                 # 登录界面组件（顶栏/输入/按钮/底栏）
-├── .github/workflows/ci.yml         # 多平台 CI（Windows / macOS / Ubuntu 22.04）
-├── .github/workflows/release.yml    # 打 tag 自动发布 GitHub Release
+│       ├── mod.rs                   # Views module entry
+│       └── login.rs                 # Login UI components (top bar / inputs / button / footer)
+├── .github/workflows/ci.yml         # Multi-platform CI (Windows / macOS / Ubuntu 22.04)
+├── .github/workflows/release.yml    # Tag-triggered automated GitHub Release
 ├── Cargo.toml
 └── Cargo.lock
 ```
 
-### 模块职责
+### Module Responsibilities
 
-| 模块 | 说明 |
-|------|------|
-| `main` | 仅负责应用启动、窗口/主题/字体等全局配置 |
-| `app` | 应用状态 `LoginApp` 与 `update` 消息处理 |
-| `message` | `Message` 枚举与 `Status` 状态定义 |
-| `services` | 异步业务接口（当前为 `fake_login`，后续接入真实后端） |
-| `views::login` | 登录卡片 UI 构建，拆分为多个小函数便于维护 |
-| `platform` | 跨平台适配层：按 OS 选择 wgpu 后端、窗口装饰与透明策略 |
-| `fonts` | 编译期嵌入的字体字节与默认字体族名 |
+| Module | Description |
+|--------|-------------|
+| `main` | Application startup and global window/theme/font configuration |
+| `app` | `LoginApp` state and `update` message handling |
+| `message` | `Message` enum and `Status` state definitions |
+| `services` | Async business APIs (currently `fake_login`, ready for a real backend) |
+| `views::login` | Login card UI split into small, maintainable helper functions |
+| `platform` | Per-OS selection of wgpu backend, window decorations, and transparency policy |
+| `fonts` | Compile-time embedded font bytes and default font family name |
 
-新增页面时：在 `views/` 下新建模块并在 `app::view` 中分发即可。
+To add a new page, create a module under `views/` and dispatch to it from `app::view`.
 
-## 测试登录
+## Test Login
 
-默认测试账号：
+Default test credentials:
 
-- 用户名：`admin`
-- 密码：`123456`
+- Username: `admin`
+- Password: `123456`
 
-## 发布 Release
+## Publishing a Release
 
-支持两种触发方式，均会自动构建三平台产物并上传到 GitHub Releases：
+Two trigger methods are supported; both automatically build artifacts for all three platforms and upload them to GitHub Releases:
 
-**1. 打 tag 触发（推荐）**
+**1. Push a Git Tag (Recommended)**
 
 ```bash
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-**2. 手动触发**
+**2. Manual Dispatch**
 
-进入 GitHub 仓库 → Actions → Release → Run workflow，填写版本号（如 `v0.1.0`）并可选勾选预发布，提交后工作流会自动创建同名 tag 并发布 Release。
+Go to GitHub Repository → Actions → Release → Run workflow, enter a version tag (e.g. `v0.1.0`), and optionally check pre-release. The workflow will automatically create the tag and publish the Release.
 
-产物命名规则：
+Artifact naming convention:
 
 - `rustgui-v0.1.0-windows-x86_64.zip`
 - `rustgui-v0.1.0-macos-aarch64.tar.gz`
 - `rustgui-v0.1.0-linux-x86_64.tar.gz`
-- `rustgui-v0.1.0-linux-x86_64.AppImage`（在 Ubuntu 20.04 容器中构建，glibc ≺ 2.31 的发行版均可运行）
+- `rustgui-v0.1.0-linux-x86_64.AppImage` (built inside an Ubuntu 20.04 container; compatible with distributions using glibc ≥ 2.31)
 
 ## License
 
