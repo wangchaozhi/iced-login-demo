@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/iced-login-demo?color=007aff&label=Release)](https://github.com/wangchaozhi/iced-login-demo/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/iced-login-demo?style=flat&color=f59e0b)](https://github.com/wangchaozhi/iced-login-demo/stargazers)
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+[简体中文](README.md) | [English](README.en.md) | **日本語**
 
 [最新版をダウンロード](https://github.com/wangchaozhi/iced-login-demo/releases/latest)
 
