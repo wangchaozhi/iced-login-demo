@@ -4,6 +4,10 @@
 
 # iced-login-demo
 
+<p align="center">
+  <img src="docs/cover.png" alt="iced-login-demo cover" width="800" />
+</p>
+
 **基于 Rust 与 Iced 框架的跨平台桌面 GUI 登录示例：主题切换、内嵌中文字体、异步登录。**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/iced-login-demo?color=007aff&label=Release)](https://github.com/wangchaozhi/iced-login-demo/releases)
