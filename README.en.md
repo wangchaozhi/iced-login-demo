@@ -4,6 +4,10 @@
 
 # iced-login-demo
 
+<p align="center">
+  <img src="docs/cover.png" alt="iced-login-demo cover" width="800" />
+</p>
+
 **A cross-platform Rust desktop GUI login demo built with Iced — featuring theme switching, embedded CJK fonts, and async authentication.**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/iced-login-demo?color=007aff&label=Release)](https://github.com/wangchaozhi/iced-login-demo/releases)
